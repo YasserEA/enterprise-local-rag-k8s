@@ -1,0 +1,5 @@
+Company Name: NordicCloud Tech AS (Oslo, Norway)
+Working Hours: Core hours are 09:00 to 15:00 CET, with flexible start and end times.
+Remote Work Policy: Employees can work remotely up to 3 days per week with manager approval.
+Deployment Policy: All production microservices must be containerized with Docker and deployed on Kubernetes (k3s/EKS) using GitOps.
+Security Policy: Self-hosted local LLMs are mandatory for internal HR and financial documents to comply with GDPR.

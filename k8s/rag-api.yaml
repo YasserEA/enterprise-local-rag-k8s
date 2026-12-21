@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rag-api
+  template:
+    metadata:
+      labels:
+        app: rag-api
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+      - name: rag-api
+        image: rag-chatbot-rag-api:latest
+        imagePullPolicy: Never
+        env:
+        - name: OLLAMA_URL
+          value: "http://127.0.0.1:11434"
+        - name: QDRANT_URL
+          value: "http://127.0.0.1:6333"
+        - name: LLM_MODEL
+          value: "qwen2.5:1.5b"
+        - name: EMBED_MODEL
+          value: "nomic-embed-text"
+        volumeMounts:
+        - name: docs-vol
+          mountPath: /app/docs
+      volumes:
+      - name: docs-vol
+        hostPath:
+          path: /home/dell/rag-chatbot/docs
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rag-api-service
+spec:
+  type: NodePort
+  selector:
+    app: rag-api
+  ports:
+  - port: 8000
+    targetPort: 8000
+    nodePort: 30080
